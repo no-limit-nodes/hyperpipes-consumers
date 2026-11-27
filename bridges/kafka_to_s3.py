@@ -2,7 +2,7 @@
 
 HyperPipes does not write to S3 directly. Deliver to Kafka or Redpanda, then run this bridge: it
 buffers events per table and writes gzipped newline-delimited JSON objects under
-<prefix>/<table>/date=YYYY-MM-DD/<first-slot>-<last-slot>.jsonl.gz. Kafka offsets are committed
+<prefix>/<table>/date=YYYY-MM-DD/<first-slot>-<last-slot>-<unix-time>.jsonl.gz. Kafka offsets are committed
 only after every buffered file is uploaded.
 
     S3_BUCKET=my-bucket python bridges/kafka_to_s3.py

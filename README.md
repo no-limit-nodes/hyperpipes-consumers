@@ -177,7 +177,7 @@ All settings come from the environment or `.env`. See [`.env.example`](./.env.ex
 | `WEBHOOK_SECRET` | empty | Webhook bridge | HMAC-SHA256 key for `X-Signature` |
 | `WEBHOOK_RETRIES` | `6` | Webhook bridge | Attempts per event |
 
-**Note on `HP_GROUP`.** `.env.example` sets `HP_GROUP=hyperpipes-consumers`. If you run a bridge next to the Kafka consumer with that `.env`, both join the same Kafka group and split the partitions between them. Give each process its own `HP_GROUP` if each should see every event.
+**Note on `HP_GROUP`.** `.env.example` leaves `HP_GROUP` commented out, so each consumer and bridge uses its own default group and sees every event. If you set one value for several processes, they join the same Kafka group and split the partitions between them.
 
 ## Run the tests
 
